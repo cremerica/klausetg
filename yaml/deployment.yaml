@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: klausetg-deployment
+  labels:
+    app: klausetg
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: klausetg
+  template:
+    metadata:
+      labels:
+        app: klausetg
+    spec:
+      containers:
+      - name: klausetg
+        image: klausetg:latest
+        ports:
+        - containerPort: 5000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: klausetg-service
+spec:
+  selector:
+    app: klausetg
+  ports:
+  - port: 80
+    targetPort: 5000
+  type: LoadBalancer
